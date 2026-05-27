@@ -1,0 +1,55 @@
+{
+  "pipeline": {
+    "name": "Semantic Drift in Plain Language",
+    "description": "Embedding-level semantic similarity analysis on Wiki-Auto aligned sentence pairs",
+    "created_at": "2026-05-19T04:32:25.856792",
+    "author": "NLP Research Study"
+  },
+  "dataset": {
+    "source": "GEM/wiki_auto_asset_turk",
+    "split": "train",
+    "original_pairs": 483801,
+    "after_token_filter": 483698,
+    "token_filter_rule": "min 5 tokens per sentence",
+    "final_pairs": 50000
+  },
+  "embedding_model": {
+    "name": "all-mpnet-base-v2",
+    "library": "sentence-transformers",
+    "embedding_dim": 768,
+    "similarity_metric": "cosine"
+  },
+  "filters": {
+    "min_token_length": 5,
+    "high_drift_percentile": 10
+  },
+  "statistics": {
+    "cosine_similarity": {
+      "mean": 0.8387,
+      "median": 0.8674,
+      "std": 0.1306,
+      "min": 0.0922,
+      "max": 1.0,
+      "high_drift_threshold": 0.6513
+    },
+    "high_drift_pairs": 5000,
+    "operation_type_distribution": {
+      "technical_term_removal": 10655,
+      "fact_omission": 10456,
+      "minor_edit": 10081,
+      "sentence_splitting": 7986,
+      "clause_removal": 5965,
+      "lexical_substitution": 3004,
+      "voice_change": 1853
+    }
+  },
+  "columns": {
+    "complex": "Original complex sentence from Wikipedia",
+    "plain": "Simplified plain sentence from Simple Wikipedia",
+    "cosine_similarity": "Cosine similarity between Sentence-BERT embeddings of the complex and plain sentences",
+    "operations": "Multi-label list of all simplification operations detected by the heuristic (e.g. ['sentence_splitting', 'lexical_substitution'])",
+    "operation_type": "Primary (highest-priority) simplification operation, selected from the operations list for backward compatibility",
+    "num_operations": "Number of simplification operations detected for this pair (length of the operations list)",
+    "high_drift": "True if cosine_similarity falls in the bottom 10th percentile \u2014 flags pairs with the largest semantic drift between complex and plain"
+  }
+}
